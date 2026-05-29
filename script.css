@@ -1,0 +1,30 @@
+.task1{
+    color: blueviolet;
+}
+
+.task2{
+    color: aqua;
+}
+
+.box{
+    width: 100px;
+    height: 100px;
+    background-color: aquamarine;
+    position: relative;
+}
+
+.task3{
+    color: deeppink;
+}
+
+#btn{
+    width: 100px;
+    height: 100px;
+    background-color: red;
+    color: white;
+    font-size: 20px;
+}
+
+.task4{
+    color: chartreuse;
+}
