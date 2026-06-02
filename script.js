@@ -1,48 +1,63 @@
 //1
 let count = 0;
-const timer = setInterval(function() {
+const timer = setInterval(function () {
     count++;
-    console.log("Повідомлення" + count);
-
-    if(count == 5) {
+    console.log("Повідомлення " + count);
+    if (count == 5) {
         clearInterval(timer);
-        console.log("Таймер зупинено")
+        console.log("Таймер зупинено");
     }
 }, 1000)
 
-//2
-const box = document.querySelector(".box");
 
+// 2
+const box = document.querySelector(".box");
 let left = 0;
 
-setInterval(function() {
+const moveBox = setInterval(function () {
     left = left + 10;
     box.style.left = left + "px";
+    if (left >= 200) {
+        clearInterval(moveBox);
+    }
 }, 500)
 
-//3
+
+// 3
 const btn = document.getElementById("btn");
 const scoreText = document.getElementById("score");
+const timeGame = document.getElementById("timeGame");
 
 let score = 0;
+let time = 10;
 
 btn.onclick = function () {
     score++;
     scoreText.innerHTML = score;
 }
 
-setTimeout(function () {
-    alert("Гра закінчилась");
-    btn.disabled = true;
-}, 10000)
+const gameTimer = setInterval(function () {
+    time--;
+    timeGame.innerHTML = time;
+    if (time == 0) {
+        clearInterval(gameTimer);
+        alert("Гра закінчилась! Очки: " + score);
+        btn.disabled = true;
+    }
+}, 1000)
 
-//4
+
+// 4
 const buttin = document.getElementById("buttin");
 
 buttin.onclick = function () {
-    const sec = document.getElementById("time").value;
+    const sec = Number(document.getElementById("time").value);
+    if (sec <= 0) {
+        alert("Введіть правильне число!");
+        return;
+    }
 
     setTimeout(function () {
-        alert("Час вийшов!")
-    }, sec * 1000)
+        alert("Час вийшов!");
+    }, sec * 1000);
 }
