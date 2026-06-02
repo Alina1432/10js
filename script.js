@@ -12,15 +12,17 @@ const timer = setInterval(function () {
 
 // 2
 const box = document.querySelector(".box");
+
 let left = 0;
 
 const moveBox = setInterval(function () {
-    left = left + 10;
+    left += 10;
     box.style.left = left + "px";
-    if (left >= 200) {
+
+    if (left >= window.innerWidth - 120) {
         clearInterval(moveBox);
     }
-}, 500)
+}, 50)
 
 
 // 3
